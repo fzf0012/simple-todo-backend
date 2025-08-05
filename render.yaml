@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: quicktasks-backend
+    runtime: java
+    repo: https://github.com/fzf0012/simple-todo-backend
+    buildCommand: "./mvnw clean install"
+    startCommand: "java -jar target/quicktasks-backend-0.0.1-SNAPSHOT.jar"
+    envVars:
+      - key: SPRING_DATASOURCE_URL
+        value: jdbc:postgresql://your-db-host:5432/quicktasks
+      - key: SPRING_DATASOURCE_USERNAME
+        value: quicktasks_admin
+      - key: SPRING_DATASOURCE_PASSWORD
+        value: your-password
+    plan: free
+
